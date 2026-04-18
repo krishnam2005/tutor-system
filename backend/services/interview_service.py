@@ -10,10 +10,10 @@ from backend.prompts.interview_summary_prompt import build_interview_summary_pro
 from backend.services.evaluation_service import evaluate_with_ai
 from backend.services.db_services import save_interview_attempt
 
-load_dotenv()
+load_dotenv(os.path.join(os.path.dirname(__file__), "..", ".env"))
 
 client = OpenAI(
-    api_key=os.getenv("OPEN_API_KEY"),
+    api_key=os.getenv("OPENAI_API_KEY"),
     base_url="https://openrouter.ai/api/v1"
 )
 

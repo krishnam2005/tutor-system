@@ -1,4 +1,5 @@
 import streamlit as st
+# Trigger hot reload for landing.py
 from frontend.components.quiz_form import render_quiz_form
 from frontend.components.quiz_display import render_quiz_display
 from frontend.components.result_display import render_result_display
@@ -17,16 +18,41 @@ st.set_page_config(
 load_custom_css()
 initialize_session_state()
 
-st.title("AI Powered Student Support System")
-st.caption("Interactive Quiz Mode with AI-based Evaluation and Weakness Detection")
+if "current_page_nav" not in st.session_state:
+    st.session_state.current_page_nav = "Home"
 
-selected_page = st.radio(
-    "Choose View",
-    ["Home", "Quiz", "Dashboard", "Interview"],
-    horizontal=True
-)
+def set_page(page_name):
+    st.session_state.current_page_nav = page_name
 
-st.markdown("---")
+# --- FIXED TOP NAVBAR ---
+with st.container():
+    col_logo, col_space, col_quiz, col_dash, col_int = st.columns([2, 5, 1, 1.2, 1], vertical_alignment="center")
+    
+    with col_logo:
+        st.markdown("<div id='fixed-navbar-target'></div>", unsafe_allow_html=True)
+        if st.button("AI Tutor System", key="nav_logo_btn", use_container_width=True):
+            set_page("Home")
+            st.rerun()
+            
+    with col_quiz:
+        if st.button("Quiz", type="primary" if st.session_state.current_page_nav == "Quiz" else "secondary", use_container_width=True):
+            set_page("Quiz")
+            st.rerun()
+            
+    with col_dash:
+        if st.button("Dashboard", type="primary" if st.session_state.current_page_nav == "Dashboard" else "secondary", use_container_width=True):
+            set_page("Dashboard")
+            st.rerun()
+            
+    with col_int:
+        if st.button("Interview", type="primary" if st.session_state.current_page_nav == "Interview" else "secondary", use_container_width=True):
+            set_page("Interview")
+            st.rerun()
+            st.rerun()
+
+st.markdown("<div class='main-spacer'></div>", unsafe_allow_html=True)
+
+selected_page = st.session_state.current_page_nav
 
 if selected_page == "Home":
     render_landing()

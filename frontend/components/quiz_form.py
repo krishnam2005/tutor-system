@@ -3,7 +3,7 @@ from frontend.services.api_service import generate_questions
 
 
 def render_quiz_form(reset_quiz_callback):
-    st.subheader("Generate a Quiz")
+    st.markdown("<h3 style='margin-bottom: 1.5rem;'>Generate a Quiz</h3>", unsafe_allow_html=True)
 
     col1, col2, col3 = st.columns(3)
 
@@ -27,10 +27,13 @@ def render_quiz_form(reset_quiz_callback):
     with col3:
         level = st.selectbox("Select Level", ["Beginner", "Intermediate", "Advanced"])
 
-    btn_col1, btn_col2 = st.columns(2)
+    st.markdown("<br>", unsafe_allow_html=True)
+    
+    # Balanced Button Layout
+    btn_col1, btn_col2 = st.columns(2, gap="medium")
 
     with btn_col1:
-        if st.button("Generate Questions", use_container_width=True):
+        if st.button("🚀 Generate Questions", use_container_width=True, type="primary"):
             if not topic.strip():
                 st.warning("Please enter a topic.")
             else:
@@ -41,6 +44,7 @@ def render_quiz_form(reset_quiz_callback):
                     st.session_state.questions = data["data"]
                     st.session_state.quiz_generated = True
                     st.session_state.result = None
+                    st.session_state.user_answers = {}  # Reset answers for new quiz
                     st.session_state.subject = subject
                     st.session_state.topic = topic
                     st.session_state.level = level
@@ -51,6 +55,6 @@ def render_quiz_form(reset_quiz_callback):
                     st.error(data.get("message", "Failed to generate questions."))
 
     with btn_col2:
-        if st.button("Restart Quiz", use_container_width=True):
+        if st.button("🔄 Restart Quiz", use_container_width=True):
             reset_quiz_callback()
             st.rerun()

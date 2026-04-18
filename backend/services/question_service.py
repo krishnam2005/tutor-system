@@ -6,10 +6,10 @@ from dotenv import load_dotenv
 from backend.prompts.quiz_prompt import build_quiz_prompt
 from backend.utils.security import sanitize_input
 
-load_dotenv()
+load_dotenv(os.path.join(os.path.dirname(__file__), "..", ".env"))
 
 client = OpenAI(
-    api_key=os.getenv("OPEN_API_KEY"),
+    api_key=os.getenv("OPENAI_API_KEY"),
     base_url="https://openrouter.ai/api/v1"
 )
 

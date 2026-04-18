@@ -1,134 +1,178 @@
 import streamlit as st
 
-# --- INJECT CUSTOM CSS ---
-def inject_custom_css():
+def main():
     st.markdown("""
-    <style>
-        /* 1. Global Reset & Fonts */
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        <style>
+        /* Hero Section */
+        .hero-container {
+            text-align: center;
+            padding: 3rem 1rem 1rem 1rem;
+            animation: fadeIn 1s ease-out;
+        }
+        .hero-title {
+            font-size: 4.5rem !important;
+            font-weight: 800 !important;
+            margin-bottom: 8px !important;
+            background: linear-gradient(135deg, #ffffff 0%, #a3b1c6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -2px;
+        }
+        .hero-subtitle {
+            font-size: 1.3rem;
+            color: #94a3b8;
+            margin-top: 0px;
+            margin-bottom: 30px;
+            font-weight: 400;
+        }
         
-        html, body, [class*="css"] {
-            font-family: 'Inter', sans-serif !important;
-        }
-
-        /* 2. Fluid Animated Background */
-        .stApp {
-            background: linear-gradient(-45deg, #0e1015, #161a22, #0d1117, #1c2128);
-            background-size: 400% 400%;
-            animation: gradientBG 15s ease infinite;
-            color: #c9d1d9;
-        }
-
-        @keyframes gradientBG {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
-        }
-
-        /* 3. Hide Streamlit Default UI */
-        header {visibility: hidden;}
-        #MainMenu {visibility: hidden;}
-        footer {visibility: hidden;}
-        
-        /* 4. Glassmorphism Cards */
-        div[data-testid="stVerticalBlock"] div[data-testid="stVerticalBlock"] {
+        /* Value Strip */
+        .value-strip {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            align-items: center;
+            gap: 25px;
             background: rgba(255, 255, 255, 0.03);
-            border-radius: 16px;
-            padding: 24px;
+            padding: 14px 35px;
+            border-radius: 50px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            margin: 0 auto;
+            width: fit-content;
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
             backdrop-filter: blur(10px);
-            -webkit-backdrop-filter: blur(10px);
-            border: 1px solid rgba(255, 255, 255, 0.05);
-            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.1);
-            transition: transform 0.3s cubic-bezier(0.25, 0.8, 0.25, 1), box-shadow 0.3s ease;
+            animation: fadeIn 1.2s ease-out;
         }
-
-        div[data-testid="stVerticalBlock"] div[data-testid="stVerticalBlock"]:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 8px 40px rgba(0, 0, 0, 0.2);
-            border: 1px solid rgba(255, 255, 255, 0.1);
+        .value-strip span {
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: #cbd5e1;
+            display: flex;
+            align-items: center;
         }
-
-        /* 5. Floating / Animated Buttons */
-        .stButton > button {
-            background: linear-gradient(135deg, #6e45e2 0%, #88d3ce 100%);
-            border: none !important;
-            color: white !important;
-            padding: 12px 28px !important;
-            font-size: 16px !important;
-            font-weight: 600 !important;
-            border-radius: 12px !important;
-            transition: all 0.3s ease !important;
-            box-shadow: 0 4px 15px rgba(110, 69, 226, 0.3) !important;
-            width: 100%;
+        
+        /* Action Cards container */
+        div[data-testid="stHorizontalBlock"]:has(#landing-action-cards) > div[data-testid="column"]:has(.action-card-text) > div[data-testid="stVerticalBlock"] {
+            background: rgba(25, 30, 40, 0.5) !important;
+            border-radius: 20px !important;
+            padding: 24px 16px !important;
+            border: 1px solid rgba(255, 255, 255, 0.06) !important;
+            backdrop-filter: blur(16px) !important;
+            transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1) !important;
+            text-align: center !important;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15) !important;
+            display: flex !important;
+            flex-direction: column !important;
+            justify-content: space-between !important;
+            animation: slideUp 0.8s ease-out backwards;
+            height: 100%;
         }
+        
+        div[data-testid="stHorizontalBlock"]:has(#landing-action-cards) > div[data-testid="column"]:nth-child(2):has(.action-card-text) > div[data-testid="stVerticalBlock"] { animation-delay: 0.1s; }
+        div[data-testid="stHorizontalBlock"]:has(#landing-action-cards) > div[data-testid="column"]:nth-child(3):has(.action-card-text) > div[data-testid="stVerticalBlock"] { animation-delay: 0.2s; }
+        div[data-testid="stHorizontalBlock"]:has(#landing-action-cards) > div[data-testid="column"]:nth-child(4):has(.action-card-text) > div[data-testid="stVerticalBlock"] { animation-delay: 0.3s; }
 
-        .stButton > button:hover {
-            transform: translateY(-2px) scale(1.02) !important;
-            box-shadow: 0 8px 25px rgba(110, 69, 226, 0.5) !important;
-            background: linear-gradient(135deg, #7b4df5 0%, #9ffcf5 100%);
+        div[data-testid="stHorizontalBlock"]:has(#landing-action-cards) > div[data-testid="column"]:has(.action-card-text) > div[data-testid="stVerticalBlock"]:hover {
+            transform: translateY(-8px) !important;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4) !important;
+            border: 1px solid rgba(255, 255, 255, 0.2) !important;
+            background: rgba(35, 40, 50, 0.8) !important;
         }
-
-        .stButton > button:active {
-            transform: translateY(1px) scale(0.98) !important;
+        
+        /* Inside Action Card */
+        .action-card-text h2 {
+            font-size: 3rem !important;
+            margin-bottom: 10px !important;
         }
-
-        /* Typography Enhancements */
-        h1, h2, h3 {
-            color: #ffffff !important;
+        .action-card-text h4 {
+            font-size: 1.3rem !important;
+            color: #f8fafc !important;
             font-weight: 700 !important;
-            letter-spacing: -0.02em !important;
+            margin-bottom: 8px !important;
+            letter-spacing: -0.5px !important;
+        }
+        .action-card-text p {
+            font-size: 0.95rem !important;
+            color: #94a3b8 !important;
+            margin-bottom: 25px !important;
+            line-height: 1.5 !important;
+        }
+        
+        /* Micro Tagline */
+        .micro-tagline {
+            text-align: center;
+            font-size: 0.9rem;
+            color: #64748b;
+            margin-top: 5rem;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            animation: fadeIn 1.5s ease-out;
         }
 
-        .stMarkdown p {
-            color: #a3b1c6;
-            font-size: 15px;
-            line-height: 1.6;
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
         }
-    </style>
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        </style>
+        
+        <div class="hero-container">
+            <h1 class="hero-title">DeepMind AI Tutor</h1>
+            <p class="hero-subtitle">The next-generation autonomous learning experience.</p>
+        </div>
+    """, unsafe_allow_html=True)
+    
+    # CTA Button
+    _, col_btn, _ = st.columns([1.5, 1, 1.5])
+    with col_btn:
+        if st.button("🚀 Start Learning", type="primary", use_container_width=True):
+            st.session_state.current_page_nav = "Quiz"
+            st.rerun()
+
+    # Quick Value Strip
+    st.markdown("""
+        <br>
+        <div class='value-strip'>
+            <span>🧠 AI-Powered Quiz</span> 
+            <span style="color: #475569;">•</span>
+            <span>⚡ Instant Feedback</span> 
+            <span style="color: #475569;">•</span>
+            <span>📊 Progress Tracking</span>
+        </div>
+        <br><br><br>
+        <h3 style='text-align: center; margin-bottom: 2rem; font-weight: 700; color: #f8fafc;'>Choose your path</h3>
     """, unsafe_allow_html=True)
 
-
-# --- APP LAYOUT ---
-def main():
-    inject_custom_css()
+    # Main Action Section
+    st.markdown("<div id='landing-action-cards'></div>", unsafe_allow_html=True)
     
-    # Title Section
-    st.markdown("<h1 style='text-align: center; margin-bottom: 0px;'>✨ DeepMind AI Tutor</h1>", unsafe_allow_html=True)
-    st.markdown(
-        "<p style='text-align: center; color: #8b949e; margin-bottom: 40px;'>The next-generation autonomous learning experience.</p>",
-        unsafe_allow_html=True
-    )
-
-    # 3-Column Layout for feature cards
-    col1, col2, col3 = st.columns([1, 1, 1])
-
+    # Using 3 clean columns for the 3 main features
+    col1, col2, col3 = st.columns(3, gap="large")
+    
     with col1:
-        with st.container():
-            st.markdown("### 🧠 Smart Insights")
-            st.markdown("Unlock personalized learning paths tailored to your speed and comprehension level.")
+        st.markdown("<div class='action-card-text'><h2>📝</h2><h4>Practice</h4><p>Challenge yourself with dynamic quizzes.</p></div>", unsafe_allow_html=True)
+        if st.button("Start Quiz", key="btn_qz", use_container_width=True, type="secondary"):
+            st.session_state.current_page_nav = "Quiz"
+            st.rerun()
             
     with col2:
-        with st.container():
-            st.markdown("### ⚡ Real-Time Feedback")
-            st.markdown("Get instant evaluation, explanations, and improvement suggestions after every quiz attempt.")
-
+        st.markdown("<div class='action-card-text'><h2>📊</h2><h4>Analyze</h4><p>Review comprehensive growth metrics.</p></div>", unsafe_allow_html=True)
+        if st.button("View Dashboard", key="btn_db", use_container_width=True, type="secondary"):
+            st.session_state.current_page_nav = "Dashboard"
+            st.rerun()
+            
     with col3:
-        with st.container():
-            st.markdown("### 📊 Progress Tracking")
-            st.markdown("Monitor your milestones with intuitive and beautifully crafted analytics.")
+        st.markdown("<div class='action-card-text'><h2>🎤</h2><h4>Prepare</h4><p>Simulate mock technical interviews.</p></div>", unsafe_allow_html=True)
+        if st.button("Start Interview", key="btn_in", use_container_width=True, type="secondary"):
+            st.session_state.current_page_nav = "Interview"
+            st.rerun()
 
-    st.markdown("<br><br>", unsafe_allow_html=True)
-
-    # Bottom section
-    st.markdown("<h2 style='text-align: center;'>Experience the Future of Learning</h2>", unsafe_allow_html=True)
-    st.markdown(
-        "<p style='text-align: center; color: #a3b1c6; max-width: 750px; margin: auto;'>"
-        "Generate quizzes, submit answers, receive explanations, detect weak areas, "
-        "and track your performance through an AI-powered learning workflow."
-        "</p>",
-        unsafe_allow_html=True
-    )
-
+    # Micro Tagline
+    st.markdown("<p class='micro-tagline'>✨ Personalized learning powered by AI</p>", unsafe_allow_html=True)
 
 if __name__ == "__main__":
     main()

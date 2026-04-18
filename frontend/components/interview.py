@@ -55,7 +55,8 @@ def render_interview():
             st.markdown(f"### Question {st.session_state.question_number}")
             st.info(st.session_state.current_question)
 
-            answer = st.text_area("Your Answer")
+            # Use session_id within the key to ensure uniqueness per interview run
+            answer = st.text_area("Your Answer", key=f"ans_{st.session_state.session_id}_{st.session_state.question_number}")
 
             submit_clicked = st.button(
                 "Submit Answer",
