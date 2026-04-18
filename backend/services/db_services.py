@@ -1,0 +1,37 @@
+import os
+from dotenv import load_dotenv
+from supabase import create_client, Client
+
+load_dotenv()
+
+SUPABASE_URL = os.getenv("SUPABASE_URL")
+SUPABASE_KEY = os.getenv("SUPABASE_KEY")
+
+supabase: Client = create_client(SUPABASE_URL, SUPABASE_KEY)
+
+
+def save_quiz_attempt(data: dict):
+    response = supabase.table("quiz_attempts").insert(data).execute()
+    return response
+
+
+def get_all_attempts():
+    response = supabase.table("quiz_attempts").select("*").order("created_at", desc=True).execute()
+    return response.data
+
+
+def get_recent_attempts(limit: int = 5):
+    response = supabase.table("quiz_attempts").select("*").order("created_at", desc=True).limit(limit).execute()
+    return response.data
+
+def save_interview_attempt(data: dict):
+    response = supabase.table("interview_attempts").insert(data).execute()
+    return response
+
+def get_all_interviews():
+    response = supabase.table("interview_attempts").select("*").order("created_at", desc=True).execute()
+    return response.data
+
+def get_recent_interviews(limit: int = 5):
+    response = supabase.table("interview_attempts").select("*").order("created_at", desc=True).limit(limit).execute()
+    return response.data
